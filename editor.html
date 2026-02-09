@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AIBrix Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">AIBrix ✨</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">Pricing</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="controls">
+    <select id="mode">
+      <option>Standard</option>
+      <option>Fluency</option>
+      <option>Creative</option>
+      <option>Formal</option>
+    </select>
+
+    <button onclick="rewrite()">Rewrite</button>
+  </div>
+
+  <div class="editor">
+    <div class="panel">
+      <h3>Input</h3>
+      <textarea id="inputText" oninput="updateStats()"></textarea>
+      <div class="stats">
+        Words: <span id="wordCount">0</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Output</h3>
+      <textarea id="outputText"></textarea>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Grammar & Synonyms</h3>
+    <div id="grammarBox"></div>
+    <div id="synonymBox"></div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  © 2026 AIBrix
+</footer>
+
+<script>
+const synonyms = {
+  good: ["excellent", "great", "positive"],
+  bad: ["poor", "negative", "unfavorable"],
+  fast: ["quick", "rapid", "speedy"]
+};
+
+function updateStats() {
+  const text = inputText.value.trim();
+  wordCount.innerText = text ? text.split(/\s+/).length : 0;
+  detectGrammar(text);
+  detectSynonyms(text);
+}
+
+function rewrite() {
+  outputText.value =
+    "[AIBrix Rewrite]\n\n" + inputText.value;
+}
+
+function detectGrammar(text) {
+  grammarBox.innerHTML = "";
+  if (text.includes(" very ")) {
+    grammarBox.innerHTML += "⚠️ Avoid using 'very' excessively.<br>";
+  }
+  if (text.includes(" is are ")) {
+    grammarBox.innerHTML += "⚠️ Possible verb agreement issue.<br>";
+  }
+}
+
+function detectSynonyms(text) {
+  synonymBox.innerHTML = "<strong>Synonym Suggestions:</strong><br>";
+  Object.keys(synonyms).forEach(word => {
+    if (text.toLowerCase().includes(word)) {
+      synonymBox.innerHTML +=
+        `"${word}" → ${synonyms[word].join(", ")}<br>`;
+    }
+  });
+}
+</script>
+
+</body>
+</html>

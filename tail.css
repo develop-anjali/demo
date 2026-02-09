@@ -1,0 +1,56 @@
+body {
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tool-box {
+    width: 90%;
+    max-width: 900px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 25px;
+    animation: fadeIn 0.8s ease;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+textarea, select {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 40px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    background: linear-gradient(90deg,#4fd1ff,#9f7aea);
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 15px;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+}

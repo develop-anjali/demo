@@ -1,0 +1,24 @@
+<link rel="stylesheet" href="css/tail.css">
+<script src="js/tool.js"></script>
+
+<div class="tool-box">
+    <h1>🛡️ Plagiarism Checker</h1>
+
+    <textarea id="text" rows="8" placeholder="Paste your content..."></textarea>
+    <button onclick="checkPlagiarism()">Check Plagiarism</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function checkPlagiarism() {
+    postData("/api/plagiarism/check",
+        { text: document.getElementById("text").value },
+        "result",
+        d => `
+        <h3>Results</h3>
+        <p>Plagiarism: ${d.plagiarismPercentage}%</p>
+        <p>Unique: ${d.uniquePercentage}%</p>`
+    );
+}
+</script>
